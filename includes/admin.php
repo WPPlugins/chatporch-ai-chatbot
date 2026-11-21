@@ -201,11 +201,11 @@ function chatporch_ai_chatbot_strings() {
 		'claimed'           => __( 'This connection was finished in another tab. Reload the page to see your chatbot.', 'chatporch-ai-chatbot' ),
 		/* translators: %s: this site's domain */
 		'verifyUnreachable' => __( 'We couldn\'t reach %s to check that this site is yours.', 'chatporch-ai-chatbot' ),
-		'verifyBlocked'     => __( 'A firewall or security plugin blocked our check. Allow requests whose user agent contains ChatporchVerify (in Cloudflare, Wordfence or your host\'s firewall), then try again.', 'chatporch-ai-chatbot' ),
+		'verifyBlocked'     => __( 'A firewall or security plugin blocked our check. Allow requests whose user agent contains Chatporch (in Cloudflare, Wordfence or your host\'s firewall), then try again.', 'chatporch-ai-chatbot' ),
 		'verifyMismatch'    => __( 'Your site answered our check with an old copy, usually from a caching plugin or CDN. Clear the cache and try again.', 'chatporch-ai-chatbot' ),
 		/* translators: %s: this site's domain */
 		'agentManaged'      => __( 'The Chatporch team manages the chatbot for %s. Email hi@chatporch.com to edit it, or add it to your site below without connecting.', 'chatporch-ai-chatbot' ),
-		'previewOffer'      => __( 'Or use preview mode. You get a chatbot on your site now, without the check. It only knows your site\'s name and tagline, and it\'s deleted after 30 days unless you connect again once the check passes.', 'chatporch-ai-chatbot' ),
+		'previewOffer'      => __( 'If this site isn\'t public yet, you can use preview mode for now. A preview chatbot only knows your site\'s name and tagline, and it\'s deleted after 30 days unless you connect again once the site is live.', 'chatporch-ai-chatbot' ),
 		'usePreview'        => __( 'Use preview mode', 'chatporch-ai-chatbot' ),
 		'tryAgain'          => __( 'Try again', 'chatporch-ai-chatbot' ),
 		'working'           => __( 'Connecting', 'chatporch-ai-chatbot' ),

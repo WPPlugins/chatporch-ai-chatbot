@@ -4,7 +4,7 @@ Tags: ai chatbot, chatbot, live chat, chat widget, customer support
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ Yes. Sites Chatporch can't reach from the internet get a **preview bot** that kn
 
 = The site check failed. What now? =
 
-Chatporch confirms you run the site by requesting a page from it. If a firewall or security plugin blocks that, allow requests whose user agent contains `ChatporchVerify`. If a caching plugin serves an old copy, clear the cache. Then try again, or use preview mode.
+Chatporch confirms you run the site by requesting a page from it. If a firewall or security plugin blocks that, allow requests whose user agent contains `Chatporch`. If a caching plugin serves an old copy, clear the cache. Then try again.
 
 = Will it slow my site down? =
 
@@ -110,6 +110,9 @@ The output is `admin-ui-src/dashboard/dist-wp/chatporch-admin.js`. See `admin-ui
 5. Setting up the bot from the plugin's page.
 
 == Changelog ==
+
+= 1.1.2 =
+* A site whose firewall or cache blocks the check is no longer offered a 30-day preview chatbot. The fix is shown instead.
 
 = 1.1.1 =
 * WordPress Playground sites in the browser get preview mode in one click.

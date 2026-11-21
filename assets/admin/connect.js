@@ -125,9 +125,9 @@
 			case 'verify_unreachable':
 				return [p(fmt(S.verifyUnreachable, cfg.host))].concat(d.error ? [p(d.error, 'description')] : [], previewOffer());
 			case 'verify_blocked':
-				return [p(S.verifyBlocked)].concat(previewOffer());
+				return [p(S.verifyBlocked)];
 			case 'verify_mismatch':
-				return [p(S.verifyMismatch)].concat(previewOffer());
+				return [p(S.verifyMismatch)];
 			case 'agent_managed':
 				if (manual) {
 					manual.open = true;
