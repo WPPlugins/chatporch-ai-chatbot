@@ -170,6 +170,7 @@ function chatporch_ai_chatbot_admin_assets( $hook ) {
 				'nonce'   => wp_create_nonce( 'chatporch_ai_chatbot' ),
 				'host'    => $host,
 				'pending' => (bool) chatporch_ai_chatbot_pending_setup(),
+				'local'   => chatporch_ai_chatbot_is_local(),
 				'app'     => $app,
 				'strings' => chatporch_ai_chatbot_strings(),
 			)

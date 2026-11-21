@@ -143,6 +143,7 @@
 	}
 
 	function connect(preview) {
+		preview = preview || cfg.local;
 		var agree = form.querySelector('[name=agree]');
 		if (preview ? !agree.reportValidity() : !form.reportValidity()) {
 			return;

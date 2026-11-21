@@ -102,7 +102,7 @@ function chatporch_ai_chatbot_pending_setup() {
 }
 
 /**
- * Mirrors the server's preview-mode rule, for copy only; the server decides.
+ * Mirrors the server's preview-mode rule; such sites send preview: true. The server also decides on its own.
  *
  * @return bool True when Chatporch can't reach this site, so it gets a preview bot.
  */
@@ -115,7 +115,8 @@ function chatporch_ai_chatbot_is_local() {
 	if ( '' === $host || false === strpos( $host, '.' ) || filter_var( trim( $host, '[]' ), FILTER_VALIDATE_IP ) ) {
 		return true;
 	}
-	if ( 'playground.wordpress.net' === $host || '.playground.wordpress.net' === substr( $host, -25 ) ) {
+	// Browser Playground serves sites from wpsandbox.wordpress.net/scope:<id>/.
+	if ( preg_match( '/(^|\.)(playground|wpsandbox)\.wordpress\.net$/', $host ) ) {
 		return true;
 	}
 	return (bool) preg_match( '/\.(local|test|localhost|invalid|example)$/', $host );
