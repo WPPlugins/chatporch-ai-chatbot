@@ -1,0 +1,71 @@
+/* root holds theme state.
+The triggers below update this state.*/
+:root {
+  --theme-mode: 'light'; /* Default state */
+}
+/* Trigger 1: Manual toggle by user (via JS) */
+:root[data-theme="dark"] {
+  --theme-mode: 'dark';
+}
+/* Trigger 2: User OS is dark
+AND they haven't manually chosen other modes.*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --theme-mode: 'dark';
+  }
+}
+
+body {
+  /* Defaults (Light Theme) */
+  color-scheme: light;
+  --clr-accent-1:         hwb(11 17% 12%);
+  --clr-accent-2:         hwb(41 24% 4%);
+  --clr-base:             hwb(45 94% 5%);
+  --clr-base-2:           hwb(45 88% 10%);
+  --clr-base-3:           hwb(40 75% 19%);
+  --clr-contrast:         hwb(24 11% 87%);
+  --clr-contrast-2:       hwb(12 19% 71%);
+  --clr-contrast-3:       hwb(11 20% 65%);
+  --clr-success-base:     #b6ffaa;
+  --clr-success-contrast: #0f6500;
+  --clr-danger-base:      #ffc0ca;
+  --clr-danger-contrast:  #8f0015;
+  --gradient-base:
+    linear-gradient(200deg,
+      color-mix(in srgb, var(--clr-accent-2), var(--clr-base) 33%),
+      color-mix(in srgb, var(--clr-accent-2), var(--clr-base) 90%),
+      color-mix(in srgb, var(--clr-accent-1), var(--clr-base) 66%)
+      );
+  --shadow-natural: 0 .5rem 1rem rgba(0, 0, 0, 0.07);
+  --shadow-neomorphism: .75rem .75rem 1rem 0 rgba(0,0,0,0.05),
+                    -.5rem -.5rem .75rem 0 rgba(255,255,255,0.66);
+
+  /* Overrides: Queries :root's computed style for `--theme-mode`.*/
+  @container style(--theme-mode: 'dark') {
+    color-scheme: dark;
+    --clr-accent-1:         hwb(11 51% 0%);
+    --clr-accent-2:         hwb(41 0% 38%);
+    --clr-base:             hwb(15 9% 90%);
+    --clr-base-2:           hwb(9 12% 85%);
+    --clr-base-3:           hwb(12 20% 66%);
+    --clr-contrast:         hwb(45 94% 5%);
+    --clr-contrast-2:       hwb(45 88% 10%);
+    --clr-contrast-3:       hwb(39 82% 13%);
+    --clr-success-base:     #0f6500;
+    --clr-success-contrast: #b6ffaa;
+    --clr-danger-base:      #8f0015;
+    --clr-danger-contrast:  #ffc0ca;
+    --shadow-natural: 0 0 0 1px var(--clr-base-3);
+    --shadow-neomorphism: .25rem .25rem 1rem 0 canvas,
+                    -.25rem -.25rem .5rem 0 rgba(74, 74, 74, 0.5);
+    img {filter: brightness(0.9) contrast(1.1);}
+  }
+}
+
+/* Theme transition */
+header,body,button,img,select,input,option,textarea,span,path {
+  transition:
+    background-color .5s ease,
+    border-color .5s ease,
+    fill .5s ease;
+}

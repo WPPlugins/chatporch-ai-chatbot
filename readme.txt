@@ -4,11 +4,11 @@ Tags: ai chatbot, chatbot, live chat, chat widget, customer support
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An AI chatbot for your website that answers visitor questions in your words, around the clock. Free plan, no credit card.
+An AI chatbot that answers visitor questions in your words, around the clock. Set it up from WordPress in one click. Free plan, no credit card.
 
 == Description ==
 
@@ -16,11 +16,11 @@ Chatporch puts an AI chat button on your WordPress site. Visitors ask questions 
 
 **What you get**
 
-* **Set up in minutes.** Paste your website address in the Chatporch dashboard and it drafts the bot's knowledge from your pages. Edit anything in plain English.
+* **One-click setup.** Enter your email, tick the box and click. The bot reads your site's pages, drafts what it knows about your business and goes live.
+* **Edit it inside WordPress.** Change what the bot says, its colors and its starter questions from the plugin's page. No second dashboard to log in to.
 * **Answers in your words.** You write who you are, what you offer and how the bot should talk. It stays inside that.
 * **Lead capture.** The bot can show a contact form or your booking calendar inside the chat, filled in from the conversation.
-* **Every conversation saved.** Read what visitors ask, grouped by topic, so you know what your site is missing.
-* **Looks like your site.** Set colors, the button label and three starter questions that answer instantly.
+* **Every conversation saved.** Read what visitors ask so you know what your site is missing.
 * **Your own button.** Hide the floating button and open the chat from any link or button with the `[chatporch_button]` shortcode or a `data-chatporch-open` attribute.
 
 **Plans**
@@ -34,19 +34,33 @@ See [chatporch.com/pricing](https://www.chatporch.com/pricing/) for current deta
 == Installation ==
 
 1. Install and activate the plugin.
-2. Go to **Settings > Chatporch**. The page shows your site's domain.
-3. Sign up free at [app.chatporch.com](https://app.chatporch.com/) and add an agent for that domain. Paste your website address to have it draft the bot's answers.
-4. Back in **Settings > Chatporch**, click **Save**. The chat button appears on your site.
+2. Click **Chatporch** in the admin menu.
+3. Check the email address, tick the box to agree to the Terms and Privacy Policy, and click **Set up my chatbot**.
+4. The chat button appears on your site. Edit the bot from the same page.
+
+If your site already has a Chatporch bot, its owner gets an email to approve the connection first.
 
 == Frequently Asked Questions ==
 
 = Do I need a Chatporch account? =
 
-Yes. The bot's knowledge, settings and conversations live in your Chatporch account. **The free plan needs no credit card.**
+The plugin creates one for you with the email you enter. **The free plan needs no credit card.** You can also sign in at [app.chatporch.com](https://app.chatporch.com/) with that email to use the full dashboard.
+
+= Why did I get an approval email? =
+
+When your site already has a Chatporch bot, or your email already has a Chatporch account, **the account owner approves the connection by email**. This happens even when you're the owner, so nobody can take over a bot just by installing the plugin.
+
+= Can I try it on a local or staging site? =
+
+Yes. Sites Chatporch can't reach from the internet get a **preview bot** that knows your site's name and tagline. Preview bots are deleted after 30 days. When the site goes live at its real address, connect again there and your settings carry over.
+
+= The site check failed. What now? =
+
+Chatporch confirms you run the site by requesting a page from it. If a firewall or security plugin blocks that, allow requests whose user agent contains `ChatporchVerify`. If a caching plugin serves an old copy, clear the cache. Then try again, or use preview mode.
 
 = Will it slow my site down? =
 
-The widget loads asynchronously after your page, so it doesn't hold up rendering. It adds nothing to pages until you've connected an agent.
+The widget loads asynchronously after your page, so it doesn't hold up rendering. It adds nothing to pages until a bot is connected.
 
 = Does it work with my theme or page builder? =
 
@@ -54,25 +68,38 @@ Yes. The chat runs in its own isolated layer, so theme styles don't leak into it
 
 = Can I open the chat from my own button? =
 
-Yes. Add `[chatporch_button label="Ask us anything"]` to any page, or add the `data-chatporch-open` attribute to any link or button. Tick **Hide the floating button** in **Settings > Chatporch** to remove the default one.
+Yes. Add `[chatporch_button label="Ask us anything"]` to any page, or add the `data-chatporch-open` attribute to any link or button. Tick **Hide the floating button** on the plugin's page to remove the default one.
 
 = What happens when the bot doesn't know an answer? =
 
 It tells the visitor and sends them to whatever you choose: your phone number, email, contact form or booking link.
 
-= Where do I edit what the bot says? =
-
-In your [Chatporch dashboard](https://app.chatporch.com/), on the agent's System prompt tab.
-
 == External services ==
 
-This plugin connects your site to Chatporch (https://www.chatporch.com), the hosted service that runs the chatbot. Nothing is sent until you connect an agent on the plugin's settings page.
+This plugin connects your site to Chatporch, the hosted service that runs the chatbot. **Nothing is sent to any service until you click the setup button** on the plugin's page (sites that already set up a bot with version 1.0.0 keep loading the chat widget).
 
-* **Settings check:** when you open or save **Settings > Chatporch**, your server requests `https://embed.chatporch.com/v1/config` with your agent name and your site's address, to confirm the agent exists and may run on your domain.
-* **Chat widget:** once connected, each page loads the widget script from `https://embed.chatporch.com/v1/chatporch.js`. The visitor's browser then fetches the bot's settings, and when a visitor chats, sends their messages, the address of the page they're on and their IP address (used for rate limiting) to Chatporch. Conversations are stored so you can read them in your dashboard. The widget keeps the open conversation in the browser's sessionStorage, which clears when the tab closes. It sets no cookies.
-* **AI model:** Chatporch generates answers with Anthropic's Claude models. Visitor messages are sent to Anthropic for that purpose.
+**Chatporch** ([Terms of Service](https://www.chatporch.com/legal/terms-of-service/), [Privacy Policy](https://www.chatporch.com/legal/privacy-policy/))
 
-Chatporch [Terms of Service](https://www.chatporch.com/legal/terms-of-service/) and [Privacy Policy](https://www.chatporch.com/legal/privacy-policy/).
+* **Setup:** when you click the setup button, your server sends `https://app.chatporch.com/api/v1/` your site's address, name and tagline, the email you entered, the plugin version and a one-time code. Chatporch then requests one page of your site (`/?chatporch_verify=…`, user agent `ChatporchVerify`) to confirm you run it, and reads your home page to see whether a bot is already on it. Your server checks on the setup every few seconds until it finishes.
+* **Editing:** on the plugin's admin page, your browser loads and saves the bot's settings, conversations and leads at `https://app.chatporch.com/api/v1/`, using a key stored on your site. The first time, Chatporch reads your site's pages to draft the bot's knowledge.
+* **Removing the plugin:** deleting it tells Chatporch to revoke the site's key.
+* **Existing bot:** if you enter an agent name instead of connecting, your server requests `https://embed.chatporch.com/v1/config` with that name and your site's address to confirm the bot may run on your domain.
+* **Chat widget:** once connected, each page loads the widget script from `https://embed.chatporch.com/v1/chatporch.js`. The visitor's browser then fetches the bot's settings, and when a visitor chats, sends their messages, the address of the page they're on and their IP address (used for rate limiting) to Chatporch. Conversations are stored so you can read them on the plugin's page. The widget keeps the open conversation in the browser's sessionStorage, which clears when the tab closes. It sets no cookies.
+
+**Services Chatporch uses on your behalf.** These don't receive anything directly from your site; Chatporch passes them what each needs.
+
+* **Anthropic** generates the bot's answers and drafts its knowledge from your pages. Visitor messages and your site's page content are sent to Anthropic for that purpose. [Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy Policy](https://www.anthropic.com/legal/privacy).
+* **Stripe** handles payment when you choose a paid plan. Clicking Upgrade takes your browser to a Stripe checkout page, where you enter your card details; Chatporch sends Stripe your email and the plan. [Terms](https://stripe.com/legal/ssa), [Privacy Policy](https://stripe.com/privacy).
+* **Cloudinary** stores and serves an image you upload for the chat button, if you upload one. The image goes to Chatporch, which stores it at Cloudinary; visitors' browsers then load it from Cloudinary. [Terms](https://cloudinary.com/tou), [Privacy Policy](https://cloudinary.com/privacy).
+* **Mailgun** delivers Chatporch's emails: the welcome email after setup, approval requests, and contact requests from visitors. These emails contain your email address, your site's address and, for contact requests, what the visitor entered. [Terms](https://www.mailgun.com/legal/terms/), [Privacy Policy](https://www.mailgun.com/legal/privacy-policy/).
+
+== Source code ==
+
+The plugin's admin page (`assets/admin/chatporch-admin.js`) is built from the Svelte source in the plugin's `admin-ui-src/` folder. It ships unminified. To rebuild it with Node 20 or later:
+
+`cd admin-ui-src/dashboard && npm ci && npm run build:wp`
+
+The output is `admin-ui-src/dashboard/dist-wp/chatporch-admin.js`. See `admin-ui-src/README.md`.
 
 == Screenshots ==
 
@@ -80,9 +107,16 @@ Chatporch [Terms of Service](https://www.chatporch.com/legal/terms-of-service/) 
 2. Building the bot from your website in the Chatporch dashboard.
 3. Matching the widget to your site's colors.
 4. Conversation topics: what your visitors actually ask.
-5. The plugin's settings page.
+5. Setting up the bot from the plugin's page.
 
 == Changelog ==
+
+= 1.1.0 =
+* Set up a bot from WordPress in one click: no visit to the Chatporch dashboard.
+* Edit the system prompt, appearance, conversations and leads on the plugin's page, and upgrade your plan from it.
+* Preview mode for local and staging sites.
+* The plugin now has its own Chatporch menu item instead of a page under Settings.
+* Deleting the plugin revokes its connection to Chatporch.
 
 = 1.0.0 =
 * First release.

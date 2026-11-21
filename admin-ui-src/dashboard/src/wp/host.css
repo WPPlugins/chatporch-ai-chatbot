@@ -1,0 +1,16 @@
+/* Loaded into the shadow root ahead of app.css. `all: initial` stops the WP
+   admin page's inherited text styles (13px body font, letter-spacing…)
+   reaching in; app.css's .cp-root rules then set ours. */
+:host {
+  all: initial;
+  display: block;
+}
+
+/* The inlined sprite. Not display:none: gradients inside a display:none
+   <svg> don't paint in Firefox, which blanks the brand mark. */
+.cp-sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
