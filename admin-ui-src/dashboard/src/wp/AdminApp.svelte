@@ -129,6 +129,13 @@
           System prompt tab to turn it on.
         {/if}
       </p>
+      {#if site.live}
+        <p class="hint">
+          Not seeing it on your site? Your caching plugin or CDN (such as
+          Cloudflare) may be serving an older copy of your pages. Clear its
+          cache, then reload your site.
+        </p>
+      {/if}
       {#if site.ownerEmail}
         <AccountEmail
           email={site.ownerEmail}
@@ -212,4 +219,6 @@
 
     &.live .dot { background: var(--clr-success-contrast); }
   }
+
+  .hint { margin: 0; }
 </style>

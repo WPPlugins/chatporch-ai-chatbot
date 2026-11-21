@@ -23,6 +23,7 @@ body {
   --clr-base:             hwb(45 94% 5%);
   --clr-base-2:           hwb(45 88% 10%);
   --clr-base-3:           hwb(40 75% 19%);
+  --clr-field:            hwb(0 100% 0%);
   --clr-contrast:         hwb(24 11% 87%);
   --clr-contrast-2:       hwb(12 19% 71%);
   --clr-contrast-3:       hwb(11 20% 65%);
@@ -48,6 +49,7 @@ body {
     --clr-base:             hwb(15 9% 90%);
     --clr-base-2:           hwb(9 12% 85%);
     --clr-base-3:           hwb(12 20% 66%);
+    --clr-field:            var(--clr-base);
     --clr-contrast:         hwb(45 94% 5%);
     --clr-contrast-2:       hwb(45 88% 10%);
     --clr-contrast-3:       hwb(39 82% 13%);

@@ -18,6 +18,7 @@
 }
 
 .chatporch-app {
+	max-inline-size: 53.75rem;
 	margin-block: 1rem;
 	background: var(--clr-cp-surface);
 	border: 1px solid var(--clr-cp-border);

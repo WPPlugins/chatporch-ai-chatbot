@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Chatporch AI Chatbot
  * Description:       Adds an AI chatbot to your site that answers visitor questions about your business. Set it up and edit it without leaving WordPress.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Chatporch
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CHATPORCH_AI_CHATBOT_VERSION', '1.1.3' );
+define( 'CHATPORCH_AI_CHATBOT_VERSION', '1.1.4' );
 define( 'CHATPORCH_AI_CHATBOT_EMBED_URL', 'https://embed.chatporch.com/v1/chatporch.js' );
 define( 'CHATPORCH_AI_CHATBOT_CONFIG_URL', 'https://embed.chatporch.com/v1/config' );
 if ( ! defined( 'CHATPORCH_AI_CHATBOT_API_BASE' ) ) {
@@ -80,7 +80,43 @@ function chatporch_ai_chatbot_settings() {
  * @param array $changes Keys of chatporch_ai_chatbot_settings() to change.
  */
 function chatporch_ai_chatbot_update_settings( $changes ) {
-	update_option( CHATPORCH_AI_CHATBOT_OPTION, array_merge( chatporch_ai_chatbot_settings(), $changes ) );
+	$before = chatporch_ai_chatbot_settings();
+	$after  = array_merge( $before, $changes );
+	update_option( CHATPORCH_AI_CHATBOT_OPTION, $after );
+	if ( $after !== $before ) {
+		chatporch_ai_chatbot_purge_page_cache();
+	}
+}
+
+/*
+ * Every setting changes the script tag, which page caches otherwise keep
+ * serving for days. CDN edge caches (Cloudflare) need the site owner; the
+ * connected screen says so.
+ */
+register_deactivation_hook( __FILE__, 'chatporch_ai_chatbot_purge_page_cache' );
+function chatporch_ai_chatbot_purge_page_cache() {
+	// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- other plugins' purge hooks.
+	do_action( 'litespeed_purge_all' );
+	do_action( 'breeze_clear_all_cache' );
+	do_action( 'wpfc_clear_all_cache' );
+	do_action( 'wphb_clear_page_cache' );
+	do_action( 'cache_enabler_clear_complete_cache' );
+	// phpcs:enable
+	if ( function_exists( 'rocket_clean_domain' ) ) {
+		rocket_clean_domain();
+	}
+	if ( function_exists( 'w3tc_flush_all' ) ) {
+		w3tc_flush_all();
+	}
+	if ( function_exists( 'wp_cache_clear_cache' ) ) {
+		wp_cache_clear_cache();
+	}
+	if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+		sg_cachepress_purge_cache();
+	}
+	if ( class_exists( 'WpeCommon' ) && method_exists( 'WpeCommon', 'purge_varnish_cache' ) ) {
+		WpeCommon::purge_varnish_cache();
+	}
 }
 
 /*

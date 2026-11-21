@@ -4,7 +4,7 @@ Tags: ai chatbot, chatbot, live chat, chat widget, customer support
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,10 @@ The output is `admin-ui-src/dashboard/dist-wp/chatporch-admin.js`. See `admin-ui
 5. Setting up the bot from the plugin's page.
 
 == Changelog ==
+
+= 1.1.4 =
+* Turning the chatbot on or off clears the page cache of common caching plugins, so visitors see the change right away.
+* The settings screen keeps a readable width on wide monitors, and form fields are white.
 
 = 1.1.3 =
 * When the site check fails, the plugin shows what blocked it, Cloudflare steps when Cloudflare did, and a Copy details button for emailing support.

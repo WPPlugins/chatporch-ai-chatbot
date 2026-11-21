@@ -793,7 +793,7 @@
   .import-row input {
     flex: 999 1 16rem;
     min-width: 0;
-    background: var(--clr-base);
+    background: var(--clr-field);
     border: 1px solid var(--clr-base-3);
     border-radius: .25rem;
     padding-inline: .75rem;
@@ -828,7 +828,7 @@
     gap: 0.25rem;
     font-size: 0.875rem;
 
-    textarea { background: var(--clr-base); }
+    textarea { background: var(--clr-field); }
   }
   .draft-actions {
     display: flex;

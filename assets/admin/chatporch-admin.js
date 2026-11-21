@@ -4904,7 +4904,7 @@
   var root_5$5 = /* @__PURE__ */ from_html(`<div class="banner"> </div>`);
   var root_6$5 = /* @__PURE__ */ from_html(`<label> <input type="file" accept="application/pdf,image/*" class="svelte-18ulaw"/></label> <p class="hint svelte-18ulaw">A PDF up to 10 MB and 20 pages, or a JPG, PNG, or WebP image.</p>`, 1);
   var root_7$5 = /* @__PURE__ */ from_html(`<p class="hint svelte-18ulaw">This file was long, so the end was cut off. Upload the rest separately.</p>`);
-  var root_8$3 = /* @__PURE__ */ from_html(`<p> </p>`);
+  var root_8$4 = /* @__PURE__ */ from_html(`<p> </p>`);
   var root_9$3 = /* @__PURE__ */ from_html(`<label class="file-draft svelte-18ulaw"><span> </span> <textarea class="knowledge svelte-18ulaw" rows="14"></textarea></label> <!> <!> <div class="draft-actions svelte-18ulaw"><button type="button">Add to knowledge</button> <button type="button" class="secondary svelte-18ulaw">Discard</button></div>`, 1);
   var root_10$2 = /* @__PURE__ */ from_html(
     `<div class="import-panel svelte-18ulaw"><div class="import-head svelte-18ulaw"><h2 class="svelte-18ulaw">Build from your website</h2> <p class="svelte-18ulaw">Paste your site URL and we'll read your key pages (services, about,
@@ -4935,7 +4935,7 @@
     animation: svelte-18ulaw-spin 0.9s linear infinite;}
   @keyframes svelte-18ulaw-spin {
     to { transform: rotate(360deg); }
-  }.link-warnings.svelte-18ulaw {margin-block:0.5rem 0;padding-inline-start:1.25rem;& a:where(.svelte-18ulaw) {color:inherit;}}.import-panel.svelte-18ulaw {margin-block-end:1.5rem;padding:1rem;border:1px solid var(--clr-base-3);border-radius:0.5rem;background:var(--clr-base-2);}.import-head.svelte-18ulaw h2:where(.svelte-18ulaw) {margin:0 0 0.25rem;font-size:1rem;}.import-head.svelte-18ulaw p:where(.svelte-18ulaw) {margin:0 0 0.75rem;color:var(--clr-contrast-3);font-size:0.875rem;}.import-row.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;}.import-row.svelte-18ulaw input:where(.svelte-18ulaw) {flex:999 1 16rem;min-width:0;background:var(--clr-base);border:1px solid var(--clr-base-3);border-radius:.25rem;padding-inline:.75rem;}.import-row.svelte-18ulaw button:where(.svelte-18ulaw) {flex:1 1 auto;white-space:nowrap;background:var(--clr-base);}.upload-btn.svelte-18ulaw {display:inline-flex;align-items:center;padding:0.5rem 1rem;border:1px solid var(--clr-base-3);border-radius:0.375rem;background:var(--clr-base);color:var(--clr-contrast);cursor:pointer;&:hover {background:var(--clr-base-2);}&.disabled {opacity:0.6;pointer-events:none;}input:where(.svelte-18ulaw) {display:none;}}.import-panel.svelte-18ulaw .hint:where(.svelte-18ulaw) {margin-block:0.5rem 0;&.over {color:var(--clr-danger-contrast);}}.file-draft.svelte-18ulaw {gap:0.25rem;font-size:0.875rem;textarea:where(.svelte-18ulaw) {background:var(--clr-base);}}.draft-actions.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;margin-block-start:0.75rem;button.secondary:where(.svelte-18ulaw) {background:var(--clr-base);}}.prompt-grid.svelte-18ulaw {display:flex;flex-direction:column;gap:1rem;}
+  }.link-warnings.svelte-18ulaw {margin-block:0.5rem 0;padding-inline-start:1.25rem;& a:where(.svelte-18ulaw) {color:inherit;}}.import-panel.svelte-18ulaw {margin-block-end:1.5rem;padding:1rem;border:1px solid var(--clr-base-3);border-radius:0.5rem;background:var(--clr-base-2);}.import-head.svelte-18ulaw h2:where(.svelte-18ulaw) {margin:0 0 0.25rem;font-size:1rem;}.import-head.svelte-18ulaw p:where(.svelte-18ulaw) {margin:0 0 0.75rem;color:var(--clr-contrast-3);font-size:0.875rem;}.import-row.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;}.import-row.svelte-18ulaw input:where(.svelte-18ulaw) {flex:999 1 16rem;min-width:0;background:var(--clr-field);border:1px solid var(--clr-base-3);border-radius:.25rem;padding-inline:.75rem;}.import-row.svelte-18ulaw button:where(.svelte-18ulaw) {flex:1 1 auto;white-space:nowrap;background:var(--clr-base);}.upload-btn.svelte-18ulaw {display:inline-flex;align-items:center;padding:0.5rem 1rem;border:1px solid var(--clr-base-3);border-radius:0.375rem;background:var(--clr-base);color:var(--clr-contrast);cursor:pointer;&:hover {background:var(--clr-base-2);}&.disabled {opacity:0.6;pointer-events:none;}input:where(.svelte-18ulaw) {display:none;}}.import-panel.svelte-18ulaw .hint:where(.svelte-18ulaw) {margin-block:0.5rem 0;&.over {color:var(--clr-danger-contrast);}}.file-draft.svelte-18ulaw {gap:0.25rem;font-size:0.875rem;textarea:where(.svelte-18ulaw) {background:var(--clr-field);}}.draft-actions.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;margin-block-start:0.75rem;button.secondary:where(.svelte-18ulaw) {background:var(--clr-base);}}.prompt-grid.svelte-18ulaw {display:flex;flex-direction:column;gap:1rem;}
 
   /* Each row is a flex switcher: prefix + input sit side-by-side when there's
      room, wrap to two stacked full-width rows when the container is too narrow.
@@ -5429,7 +5429,7 @@ ${get(fileDraft).text.trim()}`;
                 var node_9 = sibling(node_8, 2);
                 {
                   var consequent_10 = ($$anchor5) => {
-                    var p_3 = root_8$3();
+                    var p_3 = root_8$4();
                     let classes_1;
                     var text_13 = child(p_3);
                     template_effect(
@@ -5773,7 +5773,7 @@ ${get(fileDraft).text.trim()}`;
   var root_5$4 = /* @__PURE__ */ from_html(`<span>No image</span>`);
   var root_6$4 = /* @__PURE__ */ from_html(`<button type="button" class="link">Remove</button>`);
   var root_7$4 = /* @__PURE__ */ from_html(`<p class="hint error svelte-19k5d69"> </p>`);
-  var root_8$2 = /* @__PURE__ */ from_html(`<div class="image-upload svelte-19k5d69"><div class="image-row svelte-19k5d69"><div><!></div> <div class="image-actions svelte-19k5d69"><label> <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="svelte-19k5d69"/></label> <!></div></div> <!> <p class="hint">PNG, JPG, WebP, or GIF. Max 2 MB.</p></div>`);
+  var root_8$3 = /* @__PURE__ */ from_html(`<div class="image-upload svelte-19k5d69"><div class="image-row svelte-19k5d69"><div><!></div> <div class="image-actions svelte-19k5d69"><label> <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="svelte-19k5d69"/></label> <!></div></div> <!> <p class="hint">PNG, JPG, WebP, or GIF. Max 2 MB.</p></div>`);
   var root_9$2 = /* @__PURE__ */ from_html(`<!> <div class="layout svelte-19k5d69"><div class="form-col svelte-19k5d69"><section><h2 style="margin-block-start:0">Trigger button</h2> <fieldset class="trigger-mode svelte-19k5d69"><legend class="sr-only">Display as</legend> <label class="radio svelte-19k5d69"><input type="radio" name="trigger-mode" value="text" class="svelte-19k5d69"/> Text label</label> <label class="radio svelte-19k5d69"><input type="radio" name="trigger-mode" value="image" class="svelte-19k5d69"/> Image</label></fieldset> <!></section> <section><h2>Chat window</h2> <fieldset class="chat-window-fieldset svelte-19k5d69"><label>Title <input type="text" placeholder="Ask AI"/></label> <label>Contrast accent <div class="color-row svelte-19k5d69"><input type="color" class="svelte-19k5d69"/> <input type="text" placeholder="(default)" class="svelte-19k5d69"/> <!></div></label> <label>Base accent <div class="color-row svelte-19k5d69"><input type="color" class="svelte-19k5d69"/> <input type="text" placeholder="(default)" class="svelte-19k5d69"/> <!></div></label></fieldset></section> <div class="save-bar"><span> </span> <div class="save-actions"><button type="button" class="secondary">Reset</button> <button type="button"> </button></div></div></div> <!></div>`, 1);
   const $$css$6 = {
     hash: "svelte-19k5d69",
@@ -6060,7 +6060,7 @@ ${get(fileDraft).text.trim()}`;
             append($$anchor3, fieldset_1);
           };
           var alternate_1 = ($$anchor3) => {
-            var div_7 = root_8$2();
+            var div_7 = root_8$3();
             var div_8 = child(div_7);
             var div_9 = child(div_8);
             let classes;
@@ -6276,7 +6276,7 @@ ${get(fileDraft).text.trim()}`;
   var root_5$3 = /* @__PURE__ */ from_html(`<div class="banner error"> </div>`);
   var root_6$3 = /* @__PURE__ */ from_html(`<li><button type="button"><span class="topic-name svelte-61dviv"> </span> <span class="topic-bar svelte-61dviv"><span class="topic-fill svelte-61dviv"></span></span> <span class="topic-count svelte-61dviv"> </span></button></li>`);
   var root_7$3 = /* @__PURE__ */ from_html(`<span class="tag-chip svelte-61dviv"> </span>`);
-  var root_8$1 = /* @__PURE__ */ from_html(`<div class="other-details svelte-61dviv"></div>`);
+  var root_8$2 = /* @__PURE__ */ from_html(`<div class="other-details svelte-61dviv"></div>`);
   var root_9$1 = /* @__PURE__ */ from_html(`<button type="button" class="link topics-toggle svelte-61dviv"> </button> <!>`, 1);
   var root_10$1 = /* @__PURE__ */ from_html(`<div class="topics svelte-61dviv"><div class="topics-head muted svelte-61dviv"> </div> <ul class="topics-list svelte-61dviv"></ul> <!></div>`);
   var root_11$1 = /* @__PURE__ */ from_html(`<div class="banner">No conversations in this range yet.</div>`);
@@ -6737,7 +6737,7 @@ ${get(fileDraft).text.trim()}`;
             var node_7 = sibling(button_4, 2);
             {
               var consequent_4 = ($$anchor4) => {
-                var div_7 = root_8$1();
+                var div_7 = root_8$2();
                 each(div_7, 21, () => get(otherDetails), (d) => d.detail, ($$anchor5, d) => {
                   var span_6 = root_7$3();
                   var text_11 = child(span_6);
@@ -7246,7 +7246,7 @@ ${get(fileDraft).text.trim()}`;
   var root_5$1 = /* @__PURE__ */ from_html(`<p class="error svelte-1b4pri0"> </p>`);
   var root_6$1 = /* @__PURE__ */ from_html(`<p class="muted svelte-1b4pri0">Scalebloom manages your plan.</p>`);
   var root_7$1 = /* @__PURE__ */ from_html(`<button type="button">Upgrade</button>`);
-  var root_8 = /* @__PURE__ */ from_html(`<a target="_blank" rel="noopener noreferrer">Manage billing in the dashboard</a>`);
+  var root_8$1 = /* @__PURE__ */ from_html(`<a target="_blank" rel="noopener noreferrer">Manage billing in the dashboard</a>`);
   var root_9 = /* @__PURE__ */ from_html(`<div class="banner error"> </div>`);
   var root_10 = /* @__PURE__ */ from_html(`<li> </li>`);
   var root_11 = /* @__PURE__ */ from_html(`<li>No Chatporch branding</li>`);
@@ -7466,7 +7466,7 @@ ${get(fileDraft).text.trim()}`;
         append($$anchor2, fragment_5);
       };
       var consequent_10 = ($$anchor2) => {
-        var a_1 = root_8();
+        var a_1 = root_8$1();
         template_effect(() => set_attribute(a_1, "href", $$props.site.dashboardUrl));
         append($$anchor2, a_1);
       };
@@ -7701,18 +7701,21 @@ ${get(fileDraft).text.trim()}`;
   var root = /* @__PURE__ */ from_html(`<div class="banner error"><strong>Please update the Chatporch plugin.</strong> </div>`);
   var root_1 = /* @__PURE__ */ from_html(`<div class="banner error"> </div>`);
   var root_2 = /* @__PURE__ */ from_html(`<div> </div>`);
-  var root_3 = /* @__PURE__ */ from_html(`<div class="banner"><strong>Preview mode.</strong> We couldn't reach this site at a public
+  var root_3 = /* @__PURE__ */ from_html(`<p class="hint svelte-65jlhp">Not seeing it on your site? Your caching plugin or CDN (such as
+          Cloudflare) may be serving an older copy of your pages. Clear its
+          cache, then reload your site.</p>`);
+  var root_4 = /* @__PURE__ */ from_html(`<div class="banner"><strong>Preview mode.</strong> We couldn't reach this site at a public
           address, so we can't read its pages. Your bot only knows the site name
           and tagline. Once the site is online at its real address, reconnect
           the plugin there. We'll read your pages and keep the settings you made
           here.</div>`);
-  var root_4 = /* @__PURE__ */ from_html(`<div class="overview svelte-65jlhp"><p><span class="dot svelte-65jlhp" aria-hidden="true"></span> <!></p> <!> <!></div>`);
-  var root_5 = /* @__PURE__ */ from_html(`<button type="button"> </button>`);
-  var root_6 = /* @__PURE__ */ from_html(`<!> <!> <!> <nav class="tabs" aria-label="Chatbot settings"></nav> <!>`, 1);
-  var root_7 = /* @__PURE__ */ from_html(`<div class="cp-admin svelte-65jlhp"><!></div> <!>`, 1);
+  var root_5 = /* @__PURE__ */ from_html(`<div class="overview svelte-65jlhp"><p><span class="dot svelte-65jlhp" aria-hidden="true"></span> <!></p> <!> <!> <!></div>`);
+  var root_6 = /* @__PURE__ */ from_html(`<button type="button"> </button>`);
+  var root_7 = /* @__PURE__ */ from_html(`<!> <!> <!> <nav class="tabs" aria-label="Chatbot settings"></nav> <!>`, 1);
+  var root_8 = /* @__PURE__ */ from_html(`<div class="cp-admin svelte-65jlhp"><!></div> <!>`, 1);
   const $$css = {
     hash: "svelte-65jlhp",
-    code: ".cp-admin.svelte-65jlhp {padding:clamp(1rem, 0.5rem + 1.5vw, 2rem);}.overview.svelte-65jlhp {display:flex;flex-direction:column;gap:0.75rem;margin-block-end:1.5rem;}.status.svelte-65jlhp {display:flex;align-items:baseline;gap:0.5rem;margin:0;font-weight:500;.dot:where(.svelte-65jlhp) {flex-shrink:0;inline-size:0.625rem;block-size:0.625rem;border-radius:50%;background:var(--clr-contrast-3);}&.live .dot:where(.svelte-65jlhp) {background:var(--clr-success-contrast);}}"
+    code: ".cp-admin.svelte-65jlhp {padding:clamp(1rem, 0.5rem + 1.5vw, 2rem);}.overview.svelte-65jlhp {display:flex;flex-direction:column;gap:0.75rem;margin-block-end:1.5rem;}.status.svelte-65jlhp {display:flex;align-items:baseline;gap:0.5rem;margin:0;font-weight:500;.dot:where(.svelte-65jlhp) {flex-shrink:0;inline-size:0.625rem;block-size:0.625rem;border-radius:50%;background:var(--clr-contrast-3);}&.live .dot:where(.svelte-65jlhp) {background:var(--clr-success-contrast);}}.hint.svelte-65jlhp {margin:0;}"
   };
   function AdminApp($$anchor, $$props) {
     push($$props, true);
@@ -7776,7 +7779,7 @@ ${get(fileDraft).text.trim()}`;
       if (/success|ok/i.test(level)) return "success";
       return "";
     }
-    var fragment = root_7();
+    var fragment = root_8();
     var div = first_child(fragment);
     var node = child(div);
     {
@@ -7794,7 +7797,7 @@ ${get(fileDraft).text.trim()}`;
         append($$anchor2, div_2);
       };
       var alternate_2 = ($$anchor2) => {
-        var fragment_1 = root_6();
+        var fragment_1 = root_7();
         var node_1 = first_child(fragment_1);
         {
           var consequent_2 = ($$anchor3) => {
@@ -7827,8 +7830,8 @@ ${get(fileDraft).text.trim()}`;
         }
         var node_3 = sibling(node_2, 2);
         {
-          var consequent_7 = ($$anchor3) => {
-            var div_5 = root_4();
+          var consequent_8 = ($$anchor3) => {
+            var div_5 = root_5();
             var p = child(div_5);
             let classes;
             var node_4 = sibling(child(p), 2);
@@ -7850,6 +7853,16 @@ ${get(fileDraft).text.trim()}`;
             var node_5 = sibling(p, 2);
             {
               var consequent_5 = ($$anchor4) => {
+                var p_1 = root_3();
+                append($$anchor4, p_1);
+              };
+              if_block(node_5, ($$render) => {
+                if (get(site).live) $$render(consequent_5);
+              });
+            }
+            var node_6 = sibling(node_5, 2);
+            {
+              var consequent_6 = ($$anchor4) => {
                 AccountEmail($$anchor4, {
                   get email() {
                     return get(site).ownerEmail;
@@ -7860,14 +7873,14 @@ ${get(fileDraft).text.trim()}`;
                   onChanged: () => void loadSite()
                 });
               };
-              if_block(node_5, ($$render) => {
-                if (get(site).ownerEmail) $$render(consequent_5);
+              if_block(node_6, ($$render) => {
+                if (get(site).ownerEmail) $$render(consequent_6);
               });
             }
-            var node_6 = sibling(node_5, 2);
+            var node_7 = sibling(node_6, 2);
             {
-              var consequent_6 = ($$anchor4) => {
-                var div_6 = root_3();
+              var consequent_7 = ($$anchor4) => {
+                var div_6 = root_4();
                 append($$anchor4, div_6);
               };
               var alternate_1 = ($$anchor4) => {
@@ -7880,8 +7893,8 @@ ${get(fileDraft).text.trim()}`;
                   }
                 });
               };
-              if_block(node_6, ($$render) => {
-                if (get(preview)) $$render(consequent_6);
+              if_block(node_7, ($$render) => {
+                if (get(preview)) $$render(consequent_7);
                 else $$render(alternate_1, -1);
               });
             }
@@ -7889,12 +7902,12 @@ ${get(fileDraft).text.trim()}`;
             append($$anchor3, div_5);
           };
           if_block(node_3, ($$render) => {
-            if (get(site)) $$render(consequent_7);
+            if (get(site)) $$render(consequent_8);
           });
         }
         var nav = sibling(node_3, 2);
         each(nav, 21, () => TABS, (t) => t.id, ($$anchor3, t) => {
-          var button = root_5();
+          var button = root_6();
           let classes_1;
           var text_6 = child(button);
           template_effect(() => {
@@ -7905,9 +7918,9 @@ ${get(fileDraft).text.trim()}`;
           delegated("click", button, () => setTab(get(t).id));
           append($$anchor3, button);
         });
-        var node_7 = sibling(nav, 2);
+        var node_8 = sibling(nav, 2);
         {
-          var consequent_8 = ($$anchor3) => {
+          var consequent_9 = ($$anchor3) => {
             SystemPrompt($$anchor3, {
               get agentKey() {
                 return $$props.agentKey;
@@ -7921,14 +7934,14 @@ ${get(fileDraft).text.trim()}`;
               onChanged: () => void loadSite()
             });
           };
-          var consequent_9 = ($$anchor3) => {
+          var consequent_10 = ($$anchor3) => {
             Appearance($$anchor3, {
               get agentKey() {
                 return $$props.agentKey;
               }
             });
           };
-          var consequent_10 = ($$anchor3) => {
+          var consequent_11 = ($$anchor3) => {
             ChatLog($$anchor3, {
               get agentKey() {
                 return $$props.agentKey;
@@ -7945,7 +7958,7 @@ ${get(fileDraft).text.trim()}`;
               onSelect: (id) => set(conversationId, id, true)
             });
           };
-          var consequent_11 = ($$anchor3) => {
+          var consequent_12 = ($$anchor3) => {
             Leads($$anchor3, {
               get agentKey() {
                 return $$props.agentKey;
@@ -7953,11 +7966,11 @@ ${get(fileDraft).text.trim()}`;
               onOpenConversation: openConversation
             });
           };
-          if_block(node_7, ($$render) => {
-            if (get(tab) === "systemPrompt") $$render(consequent_8);
-            else if (get(tab) === "appearance") $$render(consequent_9, 1);
-            else if (get(tab) === "chatlog") $$render(consequent_10, 2);
-            else if (get(tab) === "leads") $$render(consequent_11, 3);
+          if_block(node_8, ($$render) => {
+            if (get(tab) === "systemPrompt") $$render(consequent_9);
+            else if (get(tab) === "appearance") $$render(consequent_10, 1);
+            else if (get(tab) === "chatlog") $$render(consequent_11, 2);
+            else if (get(tab) === "leads") $$render(consequent_12, 3);
           });
         }
         append($$anchor2, fragment_1);
@@ -7968,8 +7981,8 @@ ${get(fileDraft).text.trim()}`;
         else $$render(alternate_2, -1);
       });
     }
-    var node_8 = sibling(div, 2);
-    Toasts(node_8, {});
+    var node_9 = sibling(div, 2);
+    Toasts(node_9, {});
     append($$anchor, fragment);
     pop();
   }
@@ -7991,6 +8004,7 @@ AND they haven't manually chosen other modes.*/
   --clr-base:             hwb(45 94% 5%);
   --clr-base-2:           hwb(45 88% 10%);
   --clr-base-3:           hwb(40 75% 19%);
+  --clr-field:            hwb(0 100% 0%);
   --clr-contrast:         hwb(24 11% 87%);
   --clr-contrast-2:       hwb(12 19% 71%);
   --clr-contrast-3:       hwb(11 20% 65%);
@@ -8160,13 +8174,14 @@ input[type="text"],
 input[type="number"],
 input[type="url"],
 input[type="email"],
+input[type="search"],
 select,
 textarea {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--clr-base-3);
   border-radius: 0.375rem;
   font: inherit;
-  background: var(--clr-base-2);
+  background: var(--clr-field);
   color: var(--clr-contrast);
   width: 100%;
 
