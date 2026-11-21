@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Chatporch AI Chatbot
  * Description:       Adds an AI chatbot to your site that answers visitor questions about your business. Set it up and edit it without leaving WordPress.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Chatporch
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CHATPORCH_AI_CHATBOT_VERSION', '1.1.2' );
+define( 'CHATPORCH_AI_CHATBOT_VERSION', '1.1.3' );
 define( 'CHATPORCH_AI_CHATBOT_EMBED_URL', 'https://embed.chatporch.com/v1/chatporch.js' );
 define( 'CHATPORCH_AI_CHATBOT_CONFIG_URL', 'https://embed.chatporch.com/v1/config' );
 if ( ! defined( 'CHATPORCH_AI_CHATBOT_API_BASE' ) ) {

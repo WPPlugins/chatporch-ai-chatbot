@@ -278,9 +278,13 @@ function chatporch_ai_chatbot_poll() {
 		case 'failed':
 			delete_transient( CHATPORCH_AI_CHATBOT_SETUP_TRANSIENT );
 			return array(
-				'status' => $status,
-				'code'   => isset( $body['code'] ) ? (string) $body['code'] : '',
-				'error'  => isset( $body['error'] ) ? (string) $body['error'] : '',
+				'status'     => $status,
+				'code'       => isset( $body['code'] ) ? (string) $body['code'] : '',
+				'error'      => isset( $body['error'] ) ? (string) $body['error'] : '',
+				'detail'     => isset( $body['detail'] ) ? (string) $body['detail'] : '',
+				'cloudflare' => ! empty( $body['cloudflare'] ),
+				'failedAt'   => isset( $body['failedAt'] ) ? (int) $body['failedAt'] : 0,
+				'requestId'  => (string) $setup['request_id'],
 			);
 		default:
 			// A status this version doesn't know yet: keep waiting.

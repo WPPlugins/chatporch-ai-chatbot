@@ -120,14 +120,55 @@
 		];
 	}
 
+	// What support needs, in one copyable block. The request ID and cf-ray
+	// let Chatporch find the failed check and the site's blocking rule.
+	function helpNodes(d) {
+		var details = [
+			'Chatporch setup check failed',
+			'Site: ' + cfg.siteUrl,
+			'Error: ' + (d.code || 'unknown'),
+			d.detail ? 'What Chatporch saw: ' + d.detail : '',
+			'Time: ' + new Date(d.failedAt || Date.now()).toISOString(),
+			d.requestId ? 'Request: ' + d.requestId : '',
+			cfg.env,
+		]
+			.filter(Boolean)
+			.join('\n');
+		var box = el('textarea', { class: 'large-text code', rows: '8', readonly: 'readonly' });
+		box.value = details;
+		var copyBtn = el('button', {
+			type: 'button',
+			class: 'button',
+			text: S.copyDetails,
+			onclick: function () {
+				var legacy = function () {
+					box.select();
+					document.execCommand('copy');
+				};
+				var done = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(details).catch(legacy) : Promise.resolve(legacy());
+				done.then(function () {
+					copyBtn.textContent = S.copied;
+				});
+			},
+		});
+		var mail = el('a', {
+			class: 'button',
+			href: 'mailto:hi@chatporch.com?subject=' + encodeURIComponent('Chatporch setup: ' + cfg.host) + '&body=' + encodeURIComponent(details),
+			text: S.emailUs,
+		});
+		return [p(S.stuck), box, el('p', {}, [copyBtn, ' ', mail])];
+	}
+
 	function failureNodes(d) {
 		switch (d.code) {
 			case 'verify_unreachable':
-				return [p(fmt(S.verifyUnreachable, cfg.host))].concat(d.error ? [p(d.error, 'description')] : [], previewOffer());
+				return [p(fmt(S.verifyUnreachable, cfg.host))].concat(d.error ? [p(d.error, 'description')] : [], previewOffer(), helpNodes(d));
 			case 'verify_blocked':
-				return [p(S.verifyBlocked)];
+				return [p(d.cloudflare ? S.cloudflareSteps : S.verifyBlocked)].concat(helpNodes(d));
 			case 'verify_mismatch':
-				return [p(S.verifyMismatch)];
+				return [p(S.verifyMismatch)].concat(helpNodes(d));
+			case 'server_error':
+				return [p(d.error || fmt(S.network, d.code))].concat(helpNodes(d));
 			case 'agent_managed':
 				if (manual) {
 					manual.open = true;

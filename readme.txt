@@ -4,7 +4,7 @@ Tags: ai chatbot, chatbot, live chat, chat widget, customer support
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ The output is `admin-ui-src/dashboard/dist-wp/chatporch-admin.js`. See `admin-ui
 5. Setting up the bot from the plugin's page.
 
 == Changelog ==
+
+= 1.1.3 =
+* When the site check fails, the plugin shows what blocked it, Cloudflare steps when Cloudflare did, and a Copy details button for emailing support.
 
 = 1.1.2 =
 * A site whose firewall or cache blocks the check is no longer offered a 30-day preview chatbot. The fix is shown instead.
