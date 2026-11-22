@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Chatporch AI Chatbot
  * Description:       Adds an AI chatbot to your site that answers visitor questions about your business. Set it up and edit it without leaving WordPress.
- * Version:           1.1.4
+ * Version:           1.2.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Chatporch
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CHATPORCH_AI_CHATBOT_VERSION', '1.1.4' );
+define( 'CHATPORCH_AI_CHATBOT_VERSION', '1.2.0' );
 define( 'CHATPORCH_AI_CHATBOT_EMBED_URL', 'https://embed.chatporch.com/v1/chatporch.js' );
 define( 'CHATPORCH_AI_CHATBOT_CONFIG_URL', 'https://embed.chatporch.com/v1/config' );
 if ( ! defined( 'CHATPORCH_AI_CHATBOT_API_BASE' ) ) {
@@ -34,6 +34,11 @@ define( 'CHATPORCH_AI_CHATBOT_SETUP_TRANSIENT', 'chatporch_ai_chatbot_setup' );
 
 require_once __DIR__ . '/includes/connect.php';
 require_once __DIR__ . '/includes/admin.php';
+require_once __DIR__ . '/includes/manage.php';
+require_once __DIR__ . '/includes/abilities.php';
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once __DIR__ . '/includes/cli.php';
+}
 
 /**
  * Agent keys are the site's apex domain, matching what the Chatporch dashboard saves.

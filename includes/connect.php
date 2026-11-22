@@ -49,12 +49,13 @@ function chatporch_ai_chatbot_verify() {
  * @param string     $path   Path under /api/v1.
  * @param array|null $body   JSON body.
  * @param string     $token  Site token, for token routes.
+ * @param int        $timeout Seconds.
  * @return array{status:int,body:array} status 0 = no response.
  */
-function chatporch_ai_chatbot_api( $method, $path, $body = null, $token = '' ) {
+function chatporch_ai_chatbot_api( $method, $path, $body = null, $token = '', $timeout = 15 ) {
 	$args = array(
 		'method'  => $method,
-		'timeout' => 15,
+		'timeout' => $timeout,
 		'headers' => array(
 			'Accept'             => 'application/json',
 			'X-Chatporch-Client' => 'wordpress/' . CHATPORCH_AI_CHATBOT_VERSION,
@@ -140,17 +141,33 @@ function chatporch_ai_chatbot_ajax_guard( $action ) {
 add_action( 'wp_ajax_chatporch_ai_chatbot_connect', 'chatporch_ai_chatbot_ajax_connect' );
 function chatporch_ai_chatbot_ajax_connect() {
 	chatporch_ai_chatbot_ajax_guard( 'chatporch_ai_chatbot' );
-	$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-	$agree   = ! empty( $_POST['agree'] );
-	$preview = ! empty( $_POST['preview'] );
+	$result = chatporch_ai_chatbot_start_connect(
+		isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
+		! empty( $_POST['agree'] ),
+		! empty( $_POST['preview'] )
+	);
+	if ( isset( $result['error'] ) ) {
+		wp_send_json_error( $result );
+	}
+	wp_send_json_success( $result );
+}
+
+/**
+ * Starts a connect: POST /wp/setup. Shared by the admin page, WP-CLI and the abilities.
+ *
+ * @param string $email   Owner email; ignored in preview mode.
+ * @param bool   $agree   The owner agreed to the Terms and Privacy Policy.
+ * @param bool   $preview Ask for a preview bot.
+ * @return array `{status: verifying}`, or `{code, error}`.
+ */
+function chatporch_ai_chatbot_start_connect( $email, $agree, $preview ) {
 	if ( ! $agree ) {
-		wp_send_json_error(
-			array(
-				'code'  => 'invalid_request',
-				'error' => __( 'Tick the box to agree to the Terms and Privacy Policy.', 'chatporch-ai-chatbot' ),
-			)
+		return array(
+			'code'  => 'invalid_request',
+			'error' => __( 'Tick the box to agree to the Terms and Privacy Policy.', 'chatporch-ai-chatbot' ),
 		);
 	}
+	$preview = $preview || chatporch_ai_chatbot_is_local();
 
 	// Stored before the request: Chatporch may check the proof before wp_remote_post returns.
 	$nonce = bin2hex( random_bytes( 32 ) );
@@ -159,7 +176,7 @@ function chatporch_ai_chatbot_ajax_connect() {
 	$body = array(
 		'siteUrl'         => home_url(),
 		'nonce'           => $nonce,
-		'email'           => $email,
+		'email'           => (string) $email,
 		'agreeTerms'      => true,
 		'blogName'        => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 		'blogDescription' => wp_specialchars_decode( get_bloginfo( 'description' ), ENT_QUOTES ),
@@ -174,7 +191,7 @@ function chatporch_ai_chatbot_ajax_connect() {
 	$res = chatporch_ai_chatbot_api( 'POST', '/wp/setup', $body );
 	if ( empty( $res['body']['requestId'] ) || empty( $res['body']['pollSecret'] ) ) {
 		delete_transient( CHATPORCH_AI_CHATBOT_SETUP_TRANSIENT );
-		wp_send_json_error( chatporch_ai_chatbot_error_body( $res ) );
+		return chatporch_ai_chatbot_error_body( $res );
 	}
 	set_transient(
 		CHATPORCH_AI_CHATBOT_SETUP_TRANSIENT,
@@ -186,7 +203,7 @@ function chatporch_ai_chatbot_ajax_connect() {
 		),
 		7 * DAY_IN_SECONDS
 	);
-	wp_send_json_success( array( 'status' => 'verifying' ) );
+	return array( 'status' => 'verifying' );
 }
 
 /**

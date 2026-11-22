@@ -4,7 +4,7 @@ Tags: ai chatbot, chatbot, live chat, chat widget, customer support
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ Chatporch puts an AI chat button on your WordPress site. Visitors ask questions 
 * **Lead capture.** The bot can show a contact form or your booking calendar inside the chat, filled in from the conversation.
 * **Every conversation saved.** Read what visitors ask so you know what your site is missing.
 * **Your own button.** Hide the floating button and open the chat from any link or button with the `[chatporch_button]` shortcode or a `data-chatporch-open` attribute.
+* **Works with AI agents and WP-CLI.** An AI agent or a script can set up the bot, change what it says and read its conversations and leads. See the FAQ.
 
 **Plans**
 
@@ -70,18 +71,33 @@ Yes. The chat runs in its own isolated layer, so theme styles don't leak into it
 
 Yes. Add `[chatporch_button label="Ask us anything"]` to any page, or add the `data-chatporch-open` attribute to any link or button. Tick **Hide the floating button** on the plugin's page to remove the default one.
 
+= Can an AI agent set it up for me? =
+
+Yes. On WordPress 6.9 or later the plugin registers abilities in the `chatporch` category: `chatporch/get-status`, `connect`, `cancel-connect`, `get-config`, `update-config`, `import-site-content`, `list-conversations`, `get-conversation`, `list-leads` and `set-floating-button`. AI agents reach them through the [MCP Adapter](https://github.com/WordPress/mcp-adapter) or the REST API (`/wp-json/wp-abilities/v1/`). They need an administrator account. Start with `chatporch/get-status`: its `nextStep` says what to do next.
+
+= Is there a WP-CLI command? =
+
+Yes:
+
+* `wp chatporch connect --email=you@example.com --agree-terms` sets up the bot and drafts it from your pages.
+* `wp chatporch status` shows where things stand and what to do next.
+* `wp chatporch config get` and `wp chatporch config set <field> <value>` read and change what the bot says.
+* `wp chatporch conversations`, `wp chatporch leads` and `wp chatporch button show|hide` do what their names say.
+
+Run `wp help chatporch` for every option.
+
 = What happens when the bot doesn't know an answer? =
 
 It tells the visitor and sends them to whatever you choose: your phone number, email, contact form or booking link.
 
 == External services ==
 
-This plugin connects your site to Chatporch, the hosted service that runs the chatbot. **Nothing is sent to any service until you click the setup button** on the plugin's page (sites that already set up a bot with version 1.0.0 keep loading the chat widget).
+This plugin connects your site to Chatporch, the hosted service that runs the chatbot. **Nothing is sent to any service until you click the setup button** on the plugin's page, or an administrator starts setup with `wp chatporch connect` or the `chatporch/connect` ability (sites that already set up a bot with version 1.0.0 keep loading the chat widget).
 
 **Chatporch** ([Terms of Service](https://www.chatporch.com/legal/terms-of-service/), [Privacy Policy](https://www.chatporch.com/legal/privacy-policy/))
 
 * **Setup:** when you click the setup button, your server sends `https://app.chatporch.com/api/v1/` your site's address, name and tagline, the email you entered, the plugin version and a one-time code. Chatporch then requests one page of your site (`/?chatporch_verify=…`, user agent `ChatporchVerify`) to confirm you run it, and reads your home page to see whether a bot is already on it. Your server checks on the setup every few seconds until it finishes.
-* **Editing:** on the plugin's admin page, your browser loads and saves the bot's settings, conversations and leads at `https://app.chatporch.com/api/v1/`, using a key stored on your site. The first time, Chatporch reads your site's pages to draft the bot's knowledge.
+* **Editing:** on the plugin's admin page, your browser loads and saves the bot's settings, conversations and leads at `https://app.chatporch.com/api/v1/`, using a key stored on your site. The first time, Chatporch reads your site's pages to draft the bot's knowledge. The `wp chatporch` commands and the `chatporch/*` abilities make the same requests from your server.
 * **Removing the plugin:** deleting it tells Chatporch to revoke the site's key.
 * **Existing bot:** if you enter an agent name instead of connecting, your server requests `https://embed.chatporch.com/v1/config` with that name and your site's address to confirm the bot may run on your domain.
 * **Chat widget:** once connected, each page loads the widget script from `https://embed.chatporch.com/v1/chatporch.js`. The visitor's browser then fetches the bot's settings, and when a visitor chats, sends their messages, the address of the page they're on and their IP address (used for rate limiting) to Chatporch. Conversations are stored so you can read them on the plugin's page. The widget keeps the open conversation in the browser's sessionStorage, which clears when the tab closes. It sets no cookies.
@@ -110,6 +126,10 @@ The output is `admin-ui-src/dashboard/dist-wp/chatporch-admin.js`. See `admin-ui
 5. Setting up the bot from the plugin's page.
 
 == Changelog ==
+
+= 1.2.0 =
+* AI agents can set up and edit the bot through WordPress abilities (WordPress 6.9+, e.g. with the MCP Adapter).
+* New `wp chatporch` WP-CLI commands for setup, settings, conversations and leads.
 
 = 1.1.4 =
 * Turning the chatbot on or off clears the page cache of common caching plugins, so visitors see the change right away.
