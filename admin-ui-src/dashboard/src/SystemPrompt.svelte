@@ -30,6 +30,7 @@
     starterPrompts: Starter[];
     bookingUrl: string | null;
     leadEmail: string | null;
+    contactFormUrl: string | null;
   };
 
   type Props = {
@@ -126,6 +127,7 @@
       starterPrompts: c.starterPrompts,
       bookingUrl: c.bookingUrl,
       leadEmail: c.leadEmail,
+      contactFormUrl: c.contactFormUrl,
     };
   }
 
@@ -378,6 +380,7 @@
     const keys: (keyof PromptConfig)[] = [
       "name", "businessDescription", "fallbackInstruction",
       "instructions", "knowledge", "starterPrompts", "bookingUrl", "leadEmail",
+      "contactFormUrl",
     ];
     for (const k of keys) {
       if (JSON.stringify(loaded[k]) !== JSON.stringify(form[k])) {
@@ -662,8 +665,8 @@
               {#if starter.widget && !KNOWN_WIDGETS.includes(starter.widget)}
                 <option value={starter.widget}>{starter.widget}</option>
               {/if}
-              <option value="contact" disabled={!form.leadEmail && starter.widget !== "contact"}>
-                Contact form{form.leadEmail ? "" : " (add a lead email below)"}
+              <option value="contact" disabled={!form.leadEmail && !form.contactFormUrl && starter.widget !== "contact"}>
+                Contact form{form.leadEmail || form.contactFormUrl ? "" : " (add a lead email below)"}
               </option>
               <option value="booking" disabled={!form.bookingUrl && starter.widget !== "booking"}>
                 Booking calendar{form.bookingUrl ? "" : " (add a booking link below)"}
@@ -718,6 +721,23 @@
         spellcheck="false"
       />
     </label>
+    <label>
+      Or use your own Zoho form
+      <input
+        type="url"
+        class="booking-url"
+        value={form.contactFormUrl ?? ""}
+        oninput={(e) => (form!.contactFormUrl = (e.currentTarget as HTMLInputElement).value.trim() || null)}
+        placeholder="https://forms.zohopublic.com/..."
+        autocapitalize="off"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </label>
+    <p class="hint">
+      Paste your Zoho Forms public link and the chat opens that form instead,
+      so requests land in Zoho. Lead emails above aren't sent while it's set.
+    </p>
   </section>
   {/if}
 

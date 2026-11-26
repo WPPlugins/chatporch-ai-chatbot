@@ -4920,7 +4920,8 @@
   var root_13$2 = /* @__PURE__ */ from_html(`<section><h2>Contact requests</h2> <p>When a visitor wants someone to get back to them, the bot shows a short
       contact form in the chat and emails what they send to the addresses
       below. Separate up to 5 addresses with commas. Leave it empty to turn
-      the form off.</p> <label>Lead notifications go to <input type="text" class="booking-url svelte-18ulaw" placeholder="you@yourbusiness.com" autocapitalize="off" autocomplete="off" spellcheck="false"/></label></section>`);
+      the form off.</p> <label>Lead notifications go to <input type="text" class="booking-url svelte-18ulaw" placeholder="you@yourbusiness.com" autocapitalize="off" autocomplete="off" spellcheck="false"/></label> <label>Or use your own Zoho form <input type="url" class="booking-url svelte-18ulaw" placeholder="https://forms.zohopublic.com/..." autocapitalize="off" autocomplete="off" spellcheck="false"/></label> <p class="hint">Paste your Zoho Forms public link and the chat opens that form instead,
+      so requests land in Zoho. Lead emails above aren't sent while it's set.</p></section>`);
   var root_14$2 = /* @__PURE__ */ from_html(
     `<!> <!> <section><!> <div class="prompt-grid svelte-18ulaw"><label class="prompt-row svelte-18ulaw"><span class="prefix svelte-18ulaw">You're an AI agent on the website of:</span> <input type="text" placeholder="Acme Contracting" class="svelte-18ulaw"/></label> <label class="prompt-row svelte-18ulaw"><span class="prefix svelte-18ulaw">They are:</span> <textarea rows="3" maxlength="200" style="resize: none" placeholder="a residential remodeling contractor in Portland, Oregon" class="svelte-18ulaw"></textarea></label> <label class="prompt-row svelte-18ulaw"><span class="prefix svelte-18ulaw">When you don't know an answer,</span> <textarea rows="2" placeholder="ask the visitor to visit example.com/contact/, call 707-505-0123 or email hi@example.com." class="svelte-18ulaw"></textarea></label> <label class="prompt-row svelte-18ulaw"><span class="prefix svelte-18ulaw">Here's what you know about them:</span> <textarea class="knowledge svelte-18ulaw" rows="20" placeholder="# Services # Locations # Hours # FAQs"></textarea></label> <div class="prompt-row svelte-18ulaw"><span class="prefix svelte-18ulaw">Default rules (Always applied):</span> <ul class="defaults svelte-18ulaw"><li> </li></ul></div> <label class="prompt-row svelte-18ulaw"><span class="prefix svelte-18ulaw">Other rules to follow (Optional):</span> <textarea rows="6" placeholder="Don't quote specific prices — always offer to send a free written estimate instead." class="svelte-18ulaw"></textarea></label></div></section> <section><h2>Suggested questions</h2> <p>Shown as clickable suggestions when a visitor first opens the chat. If
       you fill in a pre-written answer or pick a form to show, clicking the
@@ -4931,24 +4932,24 @@
   );
   const $$css$8 = {
     hash: "svelte-18ulaw",
-    code: `.auto-import.svelte-18ulaw {display:flex;align-items:start;gap:1rem;padding:1.5rem;border:1px solid var(--clr-base-3);border-radius:0.5rem;background:var(--clr-base-2);h2:where(.svelte-18ulaw) {margin-block:0 0.25rem;}p:where(.svelte-18ulaw) {margin-block:0;}.hint:where(.svelte-18ulaw) {margin-block-start:0.5rem;}}.spinner.svelte-18ulaw {flex-shrink:0;inline-size:1.5rem;block-size:1.5rem;margin-block-start:0.125rem;border:3px solid var(--clr-base-3);border-block-start-color:var(--clr-accent-1);border-radius:50%;
-    animation: svelte-18ulaw-spin 0.9s linear infinite;}
-  @keyframes svelte-18ulaw-spin {
-    to { transform: rotate(360deg); }
-  }.link-warnings.svelte-18ulaw {margin-block:0.5rem 0;padding-inline-start:1.25rem;& a:where(.svelte-18ulaw) {color:inherit;}}.import-panel.svelte-18ulaw {margin-block-end:1.5rem;padding:1rem;border:1px solid var(--clr-base-3);border-radius:0.5rem;background:var(--clr-base-2);}.import-head.svelte-18ulaw h2:where(.svelte-18ulaw) {margin:0 0 0.25rem;font-size:1rem;}.import-head.svelte-18ulaw p:where(.svelte-18ulaw) {margin:0 0 0.75rem;color:var(--clr-contrast-3);font-size:0.875rem;}.import-row.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;}.import-row.svelte-18ulaw input:where(.svelte-18ulaw) {flex:999 1 16rem;min-width:0;background:var(--clr-field);border:1px solid var(--clr-base-3);border-radius:.25rem;padding-inline:.75rem;}.import-row.svelte-18ulaw button:where(.svelte-18ulaw) {flex:1 1 auto;white-space:nowrap;background:var(--clr-base);}.upload-btn.svelte-18ulaw {display:inline-flex;align-items:center;padding:0.5rem 1rem;border:1px solid var(--clr-base-3);border-radius:0.375rem;background:var(--clr-base);color:var(--clr-contrast);cursor:pointer;&:hover {background:var(--clr-base-2);}&.disabled {opacity:0.6;pointer-events:none;}input:where(.svelte-18ulaw) {display:none;}}.import-panel.svelte-18ulaw .hint:where(.svelte-18ulaw) {margin-block:0.5rem 0;&.over {color:var(--clr-danger-contrast);}}.file-draft.svelte-18ulaw {gap:0.25rem;font-size:0.875rem;textarea:where(.svelte-18ulaw) {background:var(--clr-field);}}.draft-actions.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;margin-block-start:0.75rem;button.secondary:where(.svelte-18ulaw) {background:var(--clr-base);}}.prompt-grid.svelte-18ulaw {display:flex;flex-direction:column;gap:1rem;}
-
-  /* Each row is a flex switcher: prefix + input sit side-by-side when there's
-     room, wrap to two stacked full-width rows when the container is too narrow.
-     The competing flex-grow values (1 vs 999) mean the input takes essentially
-     all the slack when side-by-side, but both fill 100% of their line when
-     wrapped. No media queries needed. */.prompt-row.svelte-18ulaw {
-    /* .prompt-row is a <label>, and the global label rule in app.css sets
-       flex-direction: column. Override explicitly so flex-basis sizes the
-       main axis (width) and wrapping happens in the inline direction. */display:flex;flex-direction:row;flex-wrap:wrap;column-gap:.75rem;row-gap:.25rem;align-items:start;.prefix:where(.svelte-18ulaw) {flex:1 1 14.25rem;max-width:100%;padding-block-start:.25rem;color:var(--clr-contrast);font-size:0.875rem;}> input:where(.svelte-18ulaw),
-    > textarea:where(.svelte-18ulaw) {flex:999 1 16rem;min-width:0;}}textarea.knowledge.svelte-18ulaw {font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:0.875rem;min-height:24em;}
-
-  /* Read-only "Always applied" list. Flex sizing matches the inputs above
-     so it lines up with the field column, but no border/background — it's
+    code: `.auto-import.svelte-18ulaw {display:flex;align-items:start;gap:1rem;padding:1.5rem;border:1px solid var(--clr-base-3);border-radius:0.5rem;background:var(--clr-base-2);h2:where(.svelte-18ulaw) {margin-block:0 0.25rem;}p:where(.svelte-18ulaw) {margin-block:0;}.hint:where(.svelte-18ulaw) {margin-block-start:0.5rem;}}.spinner.svelte-18ulaw {flex-shrink:0;inline-size:1.5rem;block-size:1.5rem;margin-block-start:0.125rem;border:3px solid var(--clr-base-3);border-block-start-color:var(--clr-accent-1);border-radius:50%;\r
+    animation: svelte-18ulaw-spin 0.9s linear infinite;}\r
+  @keyframes svelte-18ulaw-spin {\r
+    to { transform: rotate(360deg); }\r
+  }.link-warnings.svelte-18ulaw {margin-block:0.5rem 0;padding-inline-start:1.25rem;& a:where(.svelte-18ulaw) {color:inherit;}}.import-panel.svelte-18ulaw {margin-block-end:1.5rem;padding:1rem;border:1px solid var(--clr-base-3);border-radius:0.5rem;background:var(--clr-base-2);}.import-head.svelte-18ulaw h2:where(.svelte-18ulaw) {margin:0 0 0.25rem;font-size:1rem;}.import-head.svelte-18ulaw p:where(.svelte-18ulaw) {margin:0 0 0.75rem;color:var(--clr-contrast-3);font-size:0.875rem;}.import-row.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;}.import-row.svelte-18ulaw input:where(.svelte-18ulaw) {flex:999 1 16rem;min-width:0;background:var(--clr-field);border:1px solid var(--clr-base-3);border-radius:.25rem;padding-inline:.75rem;}.import-row.svelte-18ulaw button:where(.svelte-18ulaw) {flex:1 1 auto;white-space:nowrap;background:var(--clr-base);}.upload-btn.svelte-18ulaw {display:inline-flex;align-items:center;padding:0.5rem 1rem;border:1px solid var(--clr-base-3);border-radius:0.375rem;background:var(--clr-base);color:var(--clr-contrast);cursor:pointer;&:hover {background:var(--clr-base-2);}&.disabled {opacity:0.6;pointer-events:none;}input:where(.svelte-18ulaw) {display:none;}}.import-panel.svelte-18ulaw .hint:where(.svelte-18ulaw) {margin-block:0.5rem 0;&.over {color:var(--clr-danger-contrast);}}.file-draft.svelte-18ulaw {gap:0.25rem;font-size:0.875rem;textarea:where(.svelte-18ulaw) {background:var(--clr-field);}}.draft-actions.svelte-18ulaw {display:flex;flex-wrap:wrap;gap:0.5rem;margin-block-start:0.75rem;button.secondary:where(.svelte-18ulaw) {background:var(--clr-base);}}.prompt-grid.svelte-18ulaw {display:flex;flex-direction:column;gap:1rem;}\r
+\r
+  /* Each row is a flex switcher: prefix + input sit side-by-side when there's\r
+     room, wrap to two stacked full-width rows when the container is too narrow.\r
+     The competing flex-grow values (1 vs 999) mean the input takes essentially\r
+     all the slack when side-by-side, but both fill 100% of their line when\r
+     wrapped. No media queries needed. */.prompt-row.svelte-18ulaw {\r
+    /* .prompt-row is a <label>, and the global label rule in app.css sets\r
+       flex-direction: column. Override explicitly so flex-basis sizes the\r
+       main axis (width) and wrapping happens in the inline direction. */display:flex;flex-direction:row;flex-wrap:wrap;column-gap:.75rem;row-gap:.25rem;align-items:start;.prefix:where(.svelte-18ulaw) {flex:1 1 14.25rem;max-width:100%;padding-block-start:.25rem;color:var(--clr-contrast);font-size:0.875rem;}> input:where(.svelte-18ulaw),\r
+    > textarea:where(.svelte-18ulaw) {flex:999 1 16rem;min-width:0;}}textarea.knowledge.svelte-18ulaw {font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:0.875rem;min-height:24em;}\r
+\r
+  /* Read-only "Always applied" list. Flex sizing matches the inputs above\r
+     so it lines up with the field column, but no border/background — it's\r
      a note, not a field. */.defaults.svelte-18ulaw {flex:999 1 16rem;min-width:0;margin:0;padding:.25rem 0 .25rem 1.125rem;color:var(--clr-contrast-3);font-size:0.875rem;list-style:disc;}.starter.svelte-18ulaw {display:flex;gap:0.5rem;padding:0.5rem;border:1px solid var(--clr-base-3);border-radius:0.375rem;margin-block-end:.75rem;}.booking-url.svelte-18ulaw {inline-size:100%;}.starter-widget.svelte-18ulaw {flex-direction:row;align-items:center;gap:0.5rem;white-space:nowrap;}.starter-widget.svelte-18ulaw select:where(.svelte-18ulaw) {width:auto;}.starter-fields.svelte-18ulaw {display:flex;flex-direction:column;gap:0.375rem;flex:1;min-width:0;}`
   };
   function SystemPrompt($$anchor, $$props) {
@@ -5015,7 +5016,8 @@
         knowledge: c.knowledge,
         starterPrompts: c.starterPrompts,
         bookingUrl: c.bookingUrl,
-        leadEmail: c.leadEmail
+        leadEmail: c.leadEmail,
+        contactFormUrl: c.contactFormUrl
       };
     }
     function bareHost(url) {
@@ -5224,7 +5226,8 @@ ${get(fileDraft).text.trim()}`;
         "knowledge",
         "starterPrompts",
         "bookingUrl",
-        "leadEmail"
+        "leadEmail",
+        "contactFormUrl"
       ];
       for (const k of keys) {
         if (JSON.stringify(get(loaded)[k]) !== JSON.stringify(get(form)[k])) {
@@ -5531,8 +5534,8 @@ ${get(fileDraft).text.trim()}`;
             set_value(input_4, get(starter).q);
             set_attribute(textarea_5, "placeholder", get(starter).widget ? "Line shown above it (optional) — leave empty for a default line." : "Pre-written answer (optional) — leave empty to let the bot answer.");
             set_value(textarea_5, get(starter).a ?? "");
-            option_2.disabled = !get(form).leadEmail && get(starter).widget !== "contact";
-            set_text(text_16, `Contact form${get(form).leadEmail ? "" : " (add a lead email below)"}`);
+            option_2.disabled = !get(form).leadEmail && !get(form).contactFormUrl && get(starter).widget !== "contact";
+            set_text(text_16, `Contact form${get(form).leadEmail || get(form).contactFormUrl ? "" : " (add a lead email below)"}`);
             option_3.disabled = !get(form).bookingUrl && get(starter).widget !== "booking";
             set_text(text_17, `Booking calendar${get(form).bookingUrl ? "" : " (add a booking link below)"}`);
             if (select_value !== (select_value = get(starter).widget ?? "")) {
@@ -5564,8 +5567,14 @@ ${get(fileDraft).text.trim()}`;
             var section_3 = root_13$2();
             var label_8 = sibling(child(section_3), 4);
             var input_6 = sibling(child(label_8));
-            template_effect(() => set_value(input_6, get(form).leadEmail ?? ""));
+            var label_9 = sibling(label_8, 2);
+            var input_7 = sibling(child(label_9));
+            template_effect(() => {
+              set_value(input_6, get(form).leadEmail ?? "");
+              set_value(input_7, get(form).contactFormUrl ?? "");
+            });
             delegated("input", input_6, (e) => get(form).leadEmail = e.currentTarget.value.trim() || null);
+            delegated("input", input_7, (e) => get(form).contactFormUrl = e.currentTarget.value.trim() || null);
             append($$anchor3, section_3);
           };
           if_block(node_12, ($$render) => {

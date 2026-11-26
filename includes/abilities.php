@@ -142,7 +142,7 @@ function chatporch_ai_chatbot_register_abilities() {
 		'chatporch/get-config',
 		$base + array(
 			'label'            => __( 'Get chatbot settings', 'chatporch-ai-chatbot' ),
-			'description'      => __( 'Returns what the chatbot knows and how it looks: name, businessDescription, fallbackInstruction, instructions, knowledge, starterPrompts, dialogTitle, triggerLabel, themeOverrides, bookingUrl, leadEmail, model, plus availableModels on this plan. Needs a connected site.', 'chatporch-ai-chatbot' ),
+			'description'      => __( 'Returns what the chatbot knows and how it looks: name, businessDescription, fallbackInstruction, instructions, knowledge, starterPrompts, dialogTitle, triggerLabel, themeOverrides, bookingUrl, leadEmail, contactFormUrl, model, plus availableModels on this plan. Needs a connected site.', 'chatporch-ai-chatbot' ),
 			'input_schema'     => $empty,
 			'execute_callback' => 'chatporch_ai_chatbot_ability_get_config',
 			'meta'             => $meta( $read ),
@@ -209,6 +209,7 @@ function chatporch_ai_chatbot_register_abilities() {
 					),
 					'bookingUrl'          => $nullable( __( 'A Calendly or Routemize scheduling page the chat can open, e.g. https://calendly.com/you/30min. null removes it.', 'chatporch-ai-chatbot' ) ),
 					'leadEmail'           => $nullable( __( 'Where contact requests from visitors are emailed. null turns the contact form off. Not available in preview mode.', 'chatporch-ai-chatbot' ) ),
+					'contactFormUrl'      => $nullable( __( 'A Zoho Forms public link (https://forms.zohopublic.com/...). The chat opens that form instead of its own contact form, and leadEmail gets no requests while it is set. null removes it.', 'chatporch-ai-chatbot' ) ),
 					'model'               => array(
 						'type'        => 'string',
 						'description' => __( 'One of the availableModels from chatporch/get-config.', 'chatporch-ai-chatbot' ),
@@ -372,7 +373,12 @@ function chatporch_ai_chatbot_public_config( $config ) {
 }
 
 function chatporch_ai_chatbot_ability_update_config( $input ) {
-	$res = chatporch_ai_chatbot_site_api( 'PATCH', '/agents/{agent}/config', (array) $input );
+	$input = (array) $input;
+	// JSON {} decodes to array(), which encodes back as [] and the server rejects.
+	if ( isset( $input['themeOverrides'] ) && array() === (array) $input['themeOverrides'] ) {
+		$input['themeOverrides'] = new stdClass();
+	}
+	$res = chatporch_ai_chatbot_site_api( 'PATCH', '/agents/{agent}/config', $input );
 	if ( is_wp_error( $res ) ) {
 		return $res;
 	}

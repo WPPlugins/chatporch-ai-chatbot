@@ -294,7 +294,7 @@ class Chatporch_AI_Chatbot_CLI {
  * Reads and changes what the chatbot says and how it looks.
  *
  * Fields: name, businessDescription, fallbackInstruction, instructions, knowledge,
- * starterPrompts, dialogTitle, triggerLabel, themeOverrides, bookingUrl, leadEmail, model.
+ * starterPrompts, dialogTitle, triggerLabel, themeOverrides, bookingUrl, leadEmail, contactFormUrl, model.
  * The bot answers visitors only while name, businessDescription and
  * fallbackInstruction are all filled in.
  */

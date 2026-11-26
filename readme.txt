@@ -2,9 +2,9 @@
 Contributors: chatporch
 Tags: ai chatbot, chatbot, live chat, chat widget, customer support
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,11 @@ The output is `admin-ui-src/dashboard/dist-wp/chatporch-admin.js`. See `admin-ui
 5. Setting up the bot from the plugin's page.
 
 == Changelog ==
+
+= 1.2.1 =
+* Tested with WordPress 7.2.
+* The contact form can be your own Zoho form: paste its public link and the chat opens it instead.
+* AI agents and `wp chatporch config` can reset all chat colors at once by setting themeOverrides to `{}`.
 
 = 1.2.0 =
 * AI agents can set up and edit the bot through WordPress abilities (WordPress 6.9+, e.g. with the MCP Adapter).
